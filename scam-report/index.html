@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReceiptCheck — Anonymous Scam Reports With Proof</title>
+  <meta name="description" content="Anonymously report scammers with receipts. Protect the community. Sellers and buyers both welcome.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #faf9f7;
+      --bg-card: #ffffff;
+      --text: #1a1a1a;
+      --text-muted: #5a5a5a;
+      --accent: #c0392b;
+      --accent-hover: #a93226;
+      --seller-color: #e74c3c;
+      --buyer-color: #e67e22;
+      --slate: #2c3e50;
+      --border: #e0ddd8;
+      --success: #27ae60;
+      --font-heading: 'DM Serif Display', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --max-w: 820px;
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 2rem;
+      --space-lg: 3.5rem;
+      --space-xl: 5rem;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ——— Layout ——— */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+
+    section { padding: var(--space-xl) 0; }
+
+    /* ——— Typography ——— */
+    h1, h2, h3 { font-family: var(--font-heading); font-weight: 400; line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); }
+    h2 { font-size: clamp(1.5rem, 3.5vw, 2.2rem); margin-bottom: var(--space-sm); }
+    h3 { font-size: 1.25rem; }
+    p { max-width: 60ch; }
+
+    /* ——— Nav / Brand Bar ——— */
+    .brand-bar {
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-bar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-name {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .brand-name span { color: var(--text); }
+    .brand-bar nav a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: var(--space-md);
+      transition: color 0.2s;
+    }
+    .brand-bar nav a:hover { color: var(--accent); }
+
+    /* ——— Hero ——— */
+    .hero {
+      padding: var(--space-xl) 0 var(--space-lg);
+    }
+    .hero h1 {
+      margin-bottom: var(--space-sm);
+    }
+    .hero h1 .highlight {
+      color: var(--accent);
+    }
+    .hero-story {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: var(--space-md);
+    }
+    .hero-story strong {
+      color: var(--text);
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.85rem 2rem;
+      border: none;
+      border-radius: 4px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .cta-btn:hover { background: var(--accent-hover); }
+    .cta-btn:active { transform: scale(0.98); }
+
+    /* ——— How It Works ——— */
+    .how-it-works { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .step {
+      position: relative;
+      padding-left: 3rem;
+    }
+    .step-num {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2.2rem;
+      height: 2.2rem;
+      background: var(--slate);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+    }
+    .step h3 { margin-bottom: 0.35rem; }
+    .step p { font-size: 0.92rem; color: var(--text-muted); }
+
+    .anon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: var(--space-md);
+      padding: 0.6rem 1.2rem;
+      background: #eef7ee;
+      border: 1px solid #c8e6c9;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--success);
+    }
+    .anon-badge svg { flex-shrink: 0; }
+
+    /* ——— Report Cards ——— */
+    .report-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    @media (max-width: 640px) {
+      .report-cards { grid-template-columns: 1fr; }
+    }
+    .report-card {
+      background: var(--bg-card);
+      padding: var(--space-md);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      display: block;
+    }
+    .report-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .report-card.seller { border-left-color: var(--seller-color); }
+    .report-card.buyer { border-left-color: var(--buyer-color); }
+    .report-card .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: var(--space-xs);
+    }
+    .report-card h3 { margin-bottom: 0.4rem; }
+    .report-card p { font-size: 0.92rem; color: var(--text-muted); }
+    .report-card .card-cta {
+      display: inline-block;
+      margin-top: var(--space-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .report-card.seller .card-cta { color: var(--seller-color); }
+    .report-card.buyer .card-cta { color: var(--buyer-color); }
+
+    /* ——— Form Sections ——— */
+    .form-section {
+      border-top: 1px solid var(--border);
+    }
+    .form-section-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .form-section-header .tag {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-radius: 3px;
+      color: #fff;
+    }
+    .form-section-header .tag.seller-tag { background: var(--seller-color); }
+    .form-section-header .tag.buyer-tag { background: var(--buyer-color); }
+    .form-section p.form-note {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: var(--space-md);
+    }
+
+    .embed-placeholder {
+      background: var(--bg-card);
+      border: 2px dashed var(--border);
+      padding: var(--space-lg) var(--space-md);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .embed-placeholder .placeholder-title {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      color: var(--text);
+      margin-bottom: var(--space-xs);
+    }
+    .embed-placeholder a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .embed-placeholder .setup-steps {
+      text-align: left;
+      max-width: 400px;
+      margin: var(--space-sm) auto 0;
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+
+    /* ——— Fairness Section ——— */
+    .fairness {
+      background: var(--slate);
+      color: #e8e6e1;
+    }
+    .fairness h2 { color: #fff; }
+    .fairness-points {
+      list-style: none;
+      margin-top: var(--space-md);
+    }
+    .fairness-points li {
+      position: relative;
+      padding-left: 1.8rem;
+      margin-bottom: var(--space-sm);
+      font-size: 1rem;
+    }
+    .fairness-points li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+    .fairness .twitter-link {
+      display: inline-block;
+      margin-top: var(--space-md);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ——— Footer ——— */
+    footer {
+      padding: var(--space-md) 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    footer .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    footer a { color: var(--text-muted); text-decoration: underline; }
+    footer a:hover { color: var(--text); }
+
+    /* ——— Utilities ——— */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); border: 0;
+    }
+    @media (max-width: 640px) {
+      .brand-bar nav a { margin-left: var(--space-sm); font-size: 0.82rem; }
+      section { padding: var(--space-lg) 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Brand Bar -->
+  <header class="brand-bar">
+    <div class="container">
+      <a href="#" class="brand-name">Receipt<span>Check</span></a>
+      <nav>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#report">Report</a>
+        <a href="#fairness">Community Rules</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>I Got Scammed Twice This Year. <span class="highlight">Never Again.</span></h1>
+      <p class="hero-story">
+        I know what it feels like. You pay someone, they block you. Or you deliver a service and the buyer hits you with a chargeback. It eats at you. <strong>This year it happened to me — twice.</strong> And I know I'm not the only one sitting on receipts, too afraid or too tired to say something.
+      </p>
+      <p class="hero-story">
+        That's why I built ReceiptCheck. <strong>This isn't about me — it's about everybody.</strong> Submit your proof anonymously. You never have to come forward, you never get put in the middle. Just drop your receipts and let the community see the truth.
+      </p>
+      <p class="hero-story">
+        I'll be sharing my own receipts once we get this community going. Right now, it's your turn.
+      </p>
+      <a href="#report" class="cta-btn">File a Report</a>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Choose your report type</h3>
+          <p>Reporting a seller who ghosted you? Or a buyer who hit you with a chargeback? We've got both covered.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Submit with proof</h3>
+          <p>Fill out the details and attach your screenshots, receipts, or conversation logs. No proof, no report.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Stay anonymous</h3>
+          <p>Your identity is never revealed. The report speaks for itself — backed by your receipts.</p>
+        </div>
+      </div>
+      <div class="anon-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Your identity is NEVER collected or revealed
+      </div>
+    </div>
+  </section>
+
+  <!-- Report Type Cards -->
+  <section id="report">
+    <div class="container">
+      <h2>Who Are You Reporting?</h2>
+      <p style="color: var(--text-muted); margin-bottom: 0;">Scamming goes both ways. Sellers ghost buyers. Buyers chargeback sellers. Pick your situation below.</p>
+      <div class="report-cards">
+        <a href="#report-seller" class="report-card seller">
+          <div class="card-icon">&#128176;</div>
+          <h3>Report a Seller</h3>
+          <p>Took your money and disappeared? Blocked you after payment? Promised a service and never delivered? Drop your receipts.</p>
+          <span class="card-cta">Submit seller report &darr;</span>
+        </a>
+        <a href="#report-buyer" class="report-card buyer">
+          <div class="card-icon">&#8634;</div>
+          <h3>Report a Buyer</h3>
+          <p>Chargebacks, refund scams, "item not received" lies — sellers get scammed too. If a buyer burned you, report it here.</p>
+          <span class="card-cta">Submit buyer report &darr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Report a Seller Form -->
+  <section class="form-section" id="report-seller">
+    <div class="container">
+      <div class="form-section-header">
+        <span class="tag seller-tag">Seller Report</span>
+        <h2>Report a Seller</h2>
+      </div>
+      <p class="form-note">
+        Fill out the form below with as much detail as you can. You <strong>must</strong> attach proof — screenshots of conversations, payment receipts, or any evidence showing what happened. Your identity stays completely anonymous.
+      </p>
+
+      <!--
+        ============================================================
+        EMBEDDABLES.CO INTEGRATION — SELLER REPORT FORM
+        ============================================================
+        Replace the placeholder <div> below with your Embeddables.co
+        embed code for the SELLER report form.
+
+        Recommended form fields to configure in Embeddables.co:
+        - Scammer's username / display name (required, text)
+        - Platform (required, dropdown: Twitter/X, Instagram, Telegram, Discord, Facebook, Other)
+        - Their @ handle or profile link (optional, text)
+        - What were you buying? (required, text)
+        - Amount lost (required, text)
+        - Payment method (required, dropdown: Cash App, Zelle, Venmo, PayPal, Crypto, Wire, Other)
+        - Date of incident (required, date)
+        - What happened? (required, long text, min 50 characters)
+        - Proof / receipts (required, file upload — enable image + PDF uploads)
+        - Additional links (optional, text)
+
+        Example embed code from Embeddables.co:
+        <script src="https://embeddables.co/embed.js" data-form-id="YOUR_FORM_ID"></script>
+        ============================================================
+      -->
+      <div class="embed-placeholder" id="seller-embed">
+        <div class="placeholder-title">Seller Report Form</div>
+        <p>This form is powered by <a href="https://embeddables.co" target="_blank" rel="noopener">Embeddables.co</a></p>
+        <div class="setup-steps">
+          <strong>To activate this form:</strong><br>
+          1. Create a form at <a href="https://embeddables.co" target="_blank" rel="noopener">embeddables.co</a><br>
+          2. Add the fields listed in the HTML comments above<br>
+          3. Enable file uploads for proof/receipts<br>
+          4. Copy your embed code and replace this placeholder
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Report a Buyer Form -->
+  <section class="form-section" id="report-buyer">
+    <div class="container">
+      <div class="form-section-header">
+        <span class="tag buyer-tag">Buyer Report</span>
+        <h2>Report a Buyer</h2>
+      </div>
+      <p class="form-note">
+        Sellers get scammed too. If a buyer hit you with a chargeback, filed a false claim, or ran a refund scam, report them here. Attach your proof — payment records, messages, dispute screenshots. <strong>Your identity stays anonymous.</strong>
+      </p>
+
+      <!--
+        ============================================================
+        EMBEDDABLES.CO INTEGRATION — BUYER REPORT FORM
+        ============================================================
+        Replace the placeholder <div> below with your Embeddables.co
+        embed code for the BUYER report form.
+
+        Recommended form fields to configure in Embeddables.co:
+        - Scammer's username / display name (required, text)
+        - Platform (required, dropdown: Twitter/X, Instagram, Telegram, Discord, Facebook, Other)
+        - Their @ handle or profile link (optional, text)
+        - What did you sell? (required, text)
+        - Amount involved (required, text)
+        - Type of scam (required, dropdown: Chargeback, False "not received" claim, Refund scam, Other)
+        - Date of incident (required, date)
+        - What happened? (required, long text, min 50 characters)
+        - Proof / receipts (required, file upload — enable image + PDF uploads)
+        - Additional links (optional, text)
+
+        Example embed code from Embeddables.co:
+        <script src="https://embeddables.co/embed.js" data-form-id="YOUR_FORM_ID"></script>
+        ============================================================
+      -->
+      <div class="embed-placeholder" id="buyer-embed">
+        <div class="placeholder-title">Buyer Report Form</div>
+        <p>This form is powered by <a href="https://embeddables.co" target="_blank" rel="noopener">Embeddables.co</a></p>
+        <div class="setup-steps">
+          <strong>To activate this form:</strong><br>
+          1. Create a form at <a href="https://embeddables.co" target="_blank" rel="noopener">embeddables.co</a><br>
+          2. Add the fields listed in the HTML comments above<br>
+          3. Enable file uploads for proof/receipts<br>
+          4. Copy your embed code and replace this placeholder
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community & Fairness -->
+  <section class="fairness" id="fairness">
+    <div class="container">
+      <h2>Community Rules</h2>
+      <ul class="fairness-points">
+        <li><strong>Receipts are required.</strong> Every report must include proof — screenshots, payment records, or conversation logs. No proof, no post.</li>
+        <li><strong>It goes both ways.</strong> Sellers can be reported by buyers. Buyers can be reported by sellers. Nobody gets a free pass.</li>
+        <li><strong>You can defend yourself.</strong> If your name shows up in a report, you have the right to respond publicly with your own receipts.</li>
+        <li><strong>No doxxing, no harassment.</strong> Reports are about transactions and receipts — not personal attacks. We reserve the right to remove anything that crosses the line.</li>
+        <li><strong>Anonymous means anonymous.</strong> We don't collect your name, email, IP, or any identifying information. There are no accounts, no logins, no cookies.</li>
+      </ul>
+      <!-- REPLACE with your actual Twitter/X thread link -->
+      <a href="#" class="twitter-link">Follow the thread on X (Twitter) &rarr;</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <span>&copy; 2026 ReceiptCheck — Built by the community, for the community.</span>
+      <span>We never collect your identity. Submissions are 100% anonymous.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll for anchor links (fallback for browsers without CSS scroll-behavior)
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        var target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
