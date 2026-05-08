@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Bella Effect — Custom Requests</title>
+  <meta name="description" content="Custom orders with The Bella Effect. I'm selective. Tell me what you want.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!--
+    FONTS:
+    - Tenor Sans (Google Fonts) ✓ loaded below
+    - Interferencias Regular: drop assets/Interferencias.ttf into bella-effect/assets/
+      and the @font-face below will pick it up automatically.
+      Until then, Italiana is used as a fallback (similar elegant display feel).
+  -->
+  <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Italiana&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Interferencias';
+      src: url('assets/Interferencias.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #000000;
+      --rose-gold:     #C8A08C;
+      --text:          #FFFFFF;
+      --text-secondary:#888888;
+      --footer-bg:     #0a0a0a;
+      --footer-text:   #333333;
+      --max-w:         680px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      text-align: center;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding-top: 3.5rem;
+      padding-bottom: 3rem;
+    }
+
+    /* Logo */
+    .logo-wrap {
+      margin-bottom: 2.5rem;
+    }
+    .logo-wrap img {
+      max-width: 260px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    /* Visible only when logo.png is missing */
+    .logo-placeholder {
+      display: none;
+      width: 260px;
+      height: 80px;
+      margin: 0 auto;
+      border: 1.5px dashed var(--rose-gold);
+      border-radius: 6px;
+      align-items: center;
+      justify-content: center;
+      color: var(--rose-gold);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* Hero photo */
+    .hero-photo-wrap {
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .hero-photo-wrap img {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto;
+      object-fit: cover;
+    }
+    /* Visible only when hero.jpg is missing */
+    .photo-placeholder {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      height: 520px;
+      margin: 0 auto;
+      border: 1.5px dashed var(--rose-gold);
+      border-radius: 4px;
+      align-items: center;
+      justify-content: center;
+      color: var(--rose-gold);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* Eyebrow */
+    .eyebrow {
+      font-family: 'Tenor Sans', serif;
+      font-size: clamp(0.8rem, 2vw, 0.95rem);
+      color: var(--rose-gold);
+      letter-spacing: 0.2em;
+      text-transform: lowercase;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Main title */
+    .brand-title {
+      font-family: 'Interferencias', 'Italiana', Georgia, serif;
+      font-size: clamp(3.2rem, 10vw, 5.5rem);
+      font-weight: normal;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.25rem;
+    }
+    .brand-title .bella  { color: #FFFFFF; }
+    .brand-title .effect { color: var(--rose-gold); }
+
+    /* Tagline */
+    .tagline {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--text);
+      font-style: italic;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--rose-gold);
+      margin: 3.5rem auto;
+      opacity: 0.45;
+    }
+
+    /* ── Welcome ── */
+    .welcome p {
+      font-size: clamp(1rem, 2.5vw, 1.1rem);
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto 1.25rem;
+      line-height: 1.8;
+    }
+    .welcome p:first-child {
+      color: var(--text);
+    }
+    .welcome p strong {
+      color: var(--rose-gold);
+      font-weight: 500;
+    }
+
+    /* ── Two Paths ── */
+    .paths {
+      padding: 3rem 0 4.5rem;
+    }
+    .paths-label {
+      font-family: 'Tenor Sans', serif;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .paths-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      align-items: stretch;
+      flex-wrap: wrap;
+    }
+
+    /* Button base */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+
+    /* Primary — filled rose gold */
+    .btn-primary {
+      background: var(--rose-gold);
+      color: #000000;
+      border: 2px solid var(--rose-gold);
+      padding: 1rem 2.4rem;
+      font-size: 1rem;
+    }
+    .btn-primary:hover {
+      background: #d9b09a;
+      border-color: #d9b09a;
+      box-shadow: 0 0 28px rgba(200, 160, 140, 0.35);
+    }
+
+    /* Secondary — outlined */
+    .btn-secondary {
+      background: transparent;
+      color: var(--rose-gold);
+      border: 1.5px solid var(--rose-gold);
+      padding: 0.85rem 2rem;
+    }
+    .btn-secondary:hover {
+      background: rgba(200, 160, 140, 0.08);
+      box-shadow: 0 0 20px rgba(200, 160, 140, 0.2);
+    }
+
+    /* Small ghost */
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1.5px solid #333;
+      padding: 0.75rem 1.75rem;
+      font-size: 0.875rem;
+    }
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: #555;
+    }
+
+    /* Yes/No pair */
+    .btn-yes {
+      background: var(--rose-gold);
+      color: #000;
+      border: 2px solid var(--rose-gold);
+      padding: 0.85rem 2.2rem;
+    }
+    .btn-yes:hover {
+      background: #d9b09a;
+      border-color: #d9b09a;
+      box-shadow: 0 0 22px rgba(200,160,140,0.3);
+    }
+    .btn-no {
+      background: transparent;
+      color: var(--rose-gold);
+      border: 1.5px solid var(--rose-gold);
+      padding: 0.85rem 2.2rem;
+    }
+    .btn-no:hover {
+      background: rgba(200,160,140,0.08);
+    }
+
+    /* ── Reveal sections ── */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      pointer-events: none;
+    }
+    .reveal-section.hidden { display: none; }
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* ── Custom Path ── */
+    #custom-path {
+      border-top: 1px solid #1a1a1a;
+      padding: 4rem 0;
+    }
+
+    .section-heading {
+      font-family: 'Tenor Sans', serif;
+      font-size: clamp(1.3rem, 4vw, 1.75rem);
+      color: var(--text);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+    .section-sub {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── Do / Don't Placeholder ── */
+    .do-dont-placeholder {
+      background: #0d0d0d;
+      border: 1px dashed #2a2a2a;
+      border-radius: 8px;
+      padding: 2rem 2.5rem;
+      margin: 0 auto 2.5rem;
+      max-width: 500px;
+      text-align: left;
+    }
+    .do-dont-placeholder .placeholder-label {
+      font-family: 'Tenor Sans', serif;
+      font-size: 0.7rem;
+      color: #444;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .do-dont-placeholder ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem 1.5rem;
+    }
+    .do-dont-placeholder ul li {
+      color: #3a3a3a;
+      font-size: 0.875rem;
+      font-style: italic;
+    }
+    .do-dont-placeholder ul li.do::before  { content: "✓ "; color: var(--rose-gold); }
+    .do-dont-placeholder ul li.dont::before { content: "✕ "; color: #444; }
+
+    /* ── Deposit section ── */
+    #deposit-offer {
+      padding: 3rem 0;
+    }
+    .deposit-badge {
+      display: inline-block;
+      background: rgba(200,160,140,0.12);
+      border: 1px solid rgba(200,160,140,0.3);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: var(--rose-gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.35rem 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+    .deposit-heading {
+      font-family: 'Tenor Sans', serif;
+      font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+      color: var(--text);
+      margin-bottom: 0.6rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.4;
+    }
+    .deposit-sub {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 2.5rem;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid #111;
+      padding: 2rem 0;
+      text-align: center;
+    }
+    footer .footer-brand {
+      font-family: 'Interferencias', 'Italiana', Georgia, serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      color: var(--footer-text);
+    }
+    footer .footer-brand .effect { color: #3a2f2b; }
+
+    /* ── Responsive ── */
+    @media (max-width: 560px) {
+      .paths-row { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary { width: 100%; max-width: 320px; }
+      .btn-row { flex-direction: column; align-items: center; }
+      .btn-yes, .btn-no, .btn-ghost { width: 100%; max-width: 300px; }
+      .do-dont-placeholder ul { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="container">
+
+      <!-- Logo -->
+      <!-- IMAGE: drop your logo file at bella-effect/assets/logo.png -->
+      <div class="logo-wrap">
+        <img
+          src="assets/logo.png"
+          alt="The Bella Effect"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <div class="logo-placeholder">The Bella Effect — add logo.png</div>
+      </div>
+
+      <!-- Hero Photo -->
+      <!-- IMAGE: drop your hero photo at bella-effect/assets/hero.jpg -->
+      <div class="hero-photo-wrap">
+        <img
+          src="assets/hero.jpg"
+          alt="Bella"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <div class="photo-placeholder">Your photo — add hero.jpg</div>
+      </div>
+
+      <!-- Text stack -->
+      <p class="eyebrow">you are about to experience</p>
+      <h1 class="brand-title">
+        <span class="bella">Bella</span><span class="effect"> Effect</span>
+      </h1>
+      <p class="tagline">"I get in your head… and I stay there."</p>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       WELCOME
+  ════════════════════════════════════════ -->
+  <section class="welcome">
+    <div class="container">
+      <p>
+        I only create the customs I genuinely enjoy. Tell me what you want —
+        I'm selective, and I love making the ones that actually excite me.
+      </p>
+      <p>
+        <strong>The Bella Effect</strong> is one of my hottest ways for us
+        to get to know each other. You tell me your world, I bring it to life —
+        and what comes out? Something made just for you, by someone who actually
+        wanted to make it.
+      </p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       TWO PATHS
+  ════════════════════════════════════════ -->
+  <section class="paths">
+    <div class="container">
+      <p class="paths-label">choose your path</p>
+      <div class="paths-row">
+        <!-- Path A: links directly out -->
+        <a
+          class="btn btn-primary"
+          href="https://bellablasts.com/bella-effect"
+          target="_blank"
+          rel="noopener"
+        >
+          I Want the Full Bella Effect
+        </a>
+
+        <!-- Path B: reveals the custom request flow below -->
+        <button class="btn btn-secondary" id="btn-custom-request">
+          Just Send a Custom Request
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CUSTOM REQUEST PATH (hidden on load)
+  ════════════════════════════════════════ -->
+  <div id="custom-path" class="reveal-section hidden">
+    <div class="container">
+
+      <!-- ─── Do / Don't placeholder ─── -->
+      <!--
+        CONTENT: Replace the placeholder list items below with your real
+        "I do this / I don't do this" content, then remove the placeholder-label.
+      -->
+      <div class="do-dont-placeholder">
+        <p class="placeholder-label">← replace with your do / don't list →</p>
+        <ul>
+          <li class="do">Placeholder: something I love doing</li>
+          <li class="dont">Placeholder: something I don't do</li>
+          <li class="do">Placeholder: another yes</li>
+          <li class="dont">Placeholder: another no</li>
+        </ul>
+      </div>
+
+      <!-- ─── Fart interest question ─── -->
+      <div id="fart-question">
+        <h2 class="section-heading">Are you interested in farts in your custom?</h2>
+        <p class="section-sub">No judgment — just helps me know what to make you.</p>
+        <div class="btn-row">
+          <button class="btn btn-yes" id="btn-fart-yes">Yes</button>
+          <button class="btn btn-no"  id="btn-fart-no">No</button>
+        </div>
+      </div>
+
+      <!-- ─── Deposit offer (hidden until Yes or No clicked) ─── -->
+      <div id="deposit-offer" class="reveal-section hidden">
+        <div class="deposit-badge">priority access</div>
+        <h2 class="deposit-heading">
+          Would you like to make a $10 deposit to get priority and talk to
+          Bella directly about it — fast af?
+        </h2>
+        <p class="deposit-sub">
+          Deposit holders jump the line. You get my full attention to nail exactly
+          what you want.
+        </p>
+        <div class="btn-row">
+          <!--
+            LINKS: Replace #deposit-yes-link and #deposit-no-link with your real URLs.
+            deposit-yes-link → priority deposit / payment page
+            deposit-no-link  → standard request form / queue
+          -->
+          <a class="btn btn-yes" href="#deposit-yes-link" id="btn-deposit-yes">
+            Yes — Let's Go!
+          </a>
+          <a class="btn btn-ghost" href="#deposit-no-link" id="btn-deposit-no">
+            No, Just the Request
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <span class="footer-brand">
+        Bella <span class="effect">Effect</span>
+      </span>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════
+       JS — reveal logic (no libraries)
+  ════════════════════════════════════════ -->
+  <script>
+    function reveal(el) {
+      el.classList.remove('hidden');
+      // force reflow so transition fires
+      void el.offsetHeight;
+      el.classList.add('visible');
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Path B button → show custom request flow
+    document.getElementById('btn-custom-request').addEventListener('click', function () {
+      reveal(document.getElementById('custom-path'));
+    });
+
+    // Fart Yes / No → hide fart question, show deposit offer
+    function answerFart() {
+      document.getElementById('fart-question').style.opacity = '0';
+      document.getElementById('fart-question').style.pointerEvents = 'none';
+      setTimeout(function () {
+        document.getElementById('fart-question').style.display = 'none';
+        reveal(document.getElementById('deposit-offer'));
+      }, 300);
+    }
+
+    document.getElementById('btn-fart-yes').addEventListener('click', answerFart);
+    document.getElementById('btn-fart-no').addEventListener('click',  answerFart);
+  </script>
+
+</body>
+</html>
